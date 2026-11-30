@@ -50,10 +50,11 @@ Síntesis de la sección **4. Contenidos de la asignatura** del sílabo, página
 | **Semana 3** | CRUD web en C# con ASP.NET Core MVC, 12 campos, MySQL, Docker Compose, UTF-8, 44 pruebas unitarias y E2E contra una base aislada. | [Ver ejecución, arquitectura y evidencias](semana3/README.md) |
 | **Semana 4** | Sistema de biblioteca con scaffolding de Laravel: 5 entidades de máximo 5 atributos cada una, relacionadas entre sí, CRUD completo con validación, MySQL, Docker Compose y 23 pruebas automatizadas. | [Ver ejecución, arquitectura y evidencias](semana4/README.md) |
 | **Semana 5** | CRUD de clientes con Angular 22.3.0, interfaces, servicios y componentes; API PHP, autenticación por sesión, formularios reactivos, MariaDB y Docker Compose. Node 26 y pnpm; pruebas, demo y capturas con identidad UNIANDES. | [Ver ejecución, pruebas y capturas](seman5/README.md) |
-| **Semanas 6–8** | Contenidos planificados; todavía no hay entregas semanales independientes en este repositorio. | Consultar la planificación anterior. |
+| **Semana 6** | Login con Angular 21 y ASP.NET Core 10, nombre en localStorage, sesión validada por backend, cookies HttpOnly, CSRF, pruebas y demo. | [Ver ejecución, seguridad y evidencias](semana6/README.md) |
+| **Semanas 7–8** | Contenidos planificados; todavía no hay entregas semanales independientes en este repositorio. | Consultar la planificación anterior. |
 | **Semana 9** | Evaluación final prevista en el sílabo; no se registra aquí una evaluación realizada. | Según las instrucciones del docente. |
 
-**Relación entre planificación y práctica:** la consigna desarrollada en Semana 2 pide crear el objeto `Cliente` y sus métodos CRUD usando POO. Por eso la implementación ya utiliza POO y operaciones de base de datos que el sílabo profundiza en las semanas 3–6. La Semana 3 utiliza C# y MySQL según su consigna; la Semana 4 aplica scaffolding con Laravel y la Semana 5 integra Angular con una API PHP basada en el ejemplo del docente. Las semanas 6–8 conservan su estado planificado.
+**Relación entre planificación y práctica:** la consigna desarrollada en Semana 2 pide crear el objeto `Cliente` y sus métodos CRUD usando POO. Por eso la implementación ya utiliza POO y operaciones de base de datos que el sílabo profundiza en las semanas 3–6. La Semana 3 utiliza C# y MySQL según su consigna; la Semana 4 aplica scaffolding con Laravel y la Semana 5 integra Angular con una API PHP basada en el ejemplo del docente. La Semana 6 implementa el login Angular/.NET exigido en su consigna; las semanas 7–8 conservan su estado planificado.
 
 ## Navegar y ejecutar las prácticas
 
@@ -64,6 +65,7 @@ Síntesis de la sección **4. Contenidos de la asignatura** del sílabo, página
 ├── semana2/        # CRUD de clientes con PHP y MariaDB
 ├── semana3/        # CRUD con C#, ASP.NET Core y MySQL
 ├── semana4/        # Biblioteca con scaffolding de Laravel
+├── semana6/        # Login Angular/.NET, sesiones, pruebas y demo
 └── seman5/         # Clientes con Angular y autenticación PHP
     ├── README.md   # Inicio rápido, cuenta local, pruebas y capturas
     ├── frontend/   # Interfaces, servicios y componentes Angular
@@ -80,8 +82,11 @@ Cada práctica tiene su propio README y entorno Docker. **Las semanas 1 y 2 comp
 | Semana 3 | `http://localhost:8081` | MySQL: `3307` |
 | Semana 4 | `http://localhost:8082` | MySQL: `3308` |
 | Semana 5 | `http://localhost:8086` | API PHP: `8085`; MariaDB sin puerto publicado |
+| Semana 6 | `http://localhost:8087` | API .NET interna; ejecución local sin Docker: frontend `4206`, API `5086` |
 
-Para ejecutar la entrega más reciente desde la raíz del repositorio:
+Para ejecutar Semana 6, consultá su [inicio rápido](semana6/README.md#inicio-rápido-con-docker).
+
+Para ejecutar Semana 5 desde la raíz del repositorio:
 
 ```bash
 cd seman5
