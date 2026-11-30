@@ -1,0 +1,34 @@
+@base = http://localhost:8087
+# Ejemplo manual con REST Client. Conservar cookies entre peticiones.
+# Cuenta ficticia pública de demostración; no usar contraseñas personales.
+
+### 1. Token anónimo
+# @name csrf
+GET {{base}}/api/auth/csrf
+
+### 2. Login (CSRF y cookies del paso anterior)
+POST {{base}}/api/auth/login
+Content-Type: application/json
+X-XSRF-TOKEN: {{csrf.response.body.$.token}}
+
+{
+  "username": "estudiante",
+  "password": "Aprende-Web-6!"
+}
+
+### 3. Sesión validada por el backend
+GET {{base}}/api/auth/session
+
+### 4. Recurso protegido
+GET {{base}}/api/private
+
+### 5. Token de la identidad autenticada
+# @name authenticatedCsrf
+GET {{base}}/api/auth/csrf
+
+### 6. Logout
+POST {{base}}/api/auth/logout
+X-XSRF-TOKEN: {{authenticatedCsrf.response.body.$.token}}
+
+### 7. Debe responder 401 después del logout
+GET {{base}}/api/private
