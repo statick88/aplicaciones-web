@@ -16,10 +16,21 @@
             "styles": [
               "src/styles.css"
             ],
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
             "outputPath": "dist/login"
           },
           "configurations": {
             "production": {
+              "optimization": {
+                "styles": {
+                  "inlineCritical": false
+                }
+              },
               "outputHashing": "all",
               "budgets": [
                 {

@@ -85,6 +85,10 @@ docker compose -f semana6/compose.yaml config --quiet
 
 Cookies SameSite=Lax y Path=/; Secure con HTTPS y siempre fuera de Development. La excepción HTTP es únicamente para la demostración local. No se almacenan contraseñas ni tickets de autenticación en localStorage.
 
+**CSS y CSP:** el build de producción desactiva únicamente `optimization.styles.inlineCritical`. Así carga la hoja CSS sin manejadores `onload` inline, compatibles con `script-src 'self'`. No se debilita la política CSP. La prueba de navegador comprueba los estilos calculados en escritorio y móvil: un HTTP 200 del archivo CSS no demuestra que se esté aplicando.
+
+**Identidad visual:** la cabecera utiliza el archivo `frontend/public/logo-uniandes.png`, idéntico al recurso UNIANDES de las semanas 2 y 5. Se conserva la imagen y su proporción originales, con texto alternativo y presentación adaptable sobre fondo azul institucional; no se recrea el logo con letras ni filtros CSS.
+
 ## Configuración y límites
 
 | Variable | Valor local / propósito |

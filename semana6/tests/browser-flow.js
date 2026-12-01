@@ -3,12 +3,57 @@ async page => {
   const assert = (condition, message) => { if (!condition) throw new Error(message); };
   const checks = [];
   const errors = [];
+  const cspErrors = [];
   page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => {
+    if (message.type() === 'error' && message.text().includes('Content Security Policy')) {
+      cspErrors.push(message.text());
+    }
+  });
+  const checkBrandImage = async () => {
+    const logo = page.getByRole('img', {name: 'Universidad UNIANDES — Inspira', exact: true});
+    assert(await logo.count() === 1, 'Official UNIANDES logo is missing');
+    await logo.evaluate(image => image.decode());
+    const image = await logo.evaluate(element => ({
+      source: element.getAttribute('src'),
+      naturalWidth: element.naturalWidth,
+      naturalHeight: element.naturalHeight,
+      width: element.getBoundingClientRect().width,
+      height: element.getBoundingClientRect().height
+    }));
+    assert(image.source === '/logo-uniandes.png' && image.naturalWidth > 0 && image.width > 0,
+      'Official logo was not loaded: ' + JSON.stringify(image));
+    assert(Math.abs(image.width / image.height - image.naturalWidth / image.naturalHeight) < 0.01,
+      'Official logo proportions were distorted');
+    assert(await page.locator('.brand-mark').count() === 0, 'Improvised U mark still visible');
+  };
+  const appliedStyles = () => page.evaluate(() => ({
+    header: getComputedStyle(document.querySelector('.site-header')).display,
+    form: getComputedStyle(document.querySelector('form')).display,
+    layout: getComputedStyle(document.querySelector('.login-layout')).display,
+    columns: getComputedStyle(document.querySelector('.login-layout')).gridTemplateColumns.split(' ').length,
+    stylesheets: [...document.querySelectorAll('link[rel="stylesheet"]')].map(link => ({
+      media: link.media,
+      inlineHandler: link.hasAttribute('onload')
+    }))
+  }));
   await page.context().clearCookies();
   await page.setViewportSize({width: 1366, height: 1000});
-  await page.goto(base + '/login');
+  const response = await page.goto(base + '/login');
+  const csp = response.headers()['content-security-policy'] || '';
+  const scriptPolicy = csp.split(';').find(rule => rule.trim().startsWith('script-src ')) || '';
+  assert(scriptPolicy.includes("'self'") && !scriptPolicy.includes("'unsafe-inline'"), 'Script CSP was weakened');
   await page.evaluate(() => localStorage.clear());
   await page.getByRole('heading', {name: 'Iniciar sesión'}).waitFor();
+  const desktop = await appliedStyles();
+  assert(desktop.header === 'flex' && desktop.form === 'grid' && desktop.layout === 'grid',
+    'CSS not applied on desktop: ' + JSON.stringify(desktop));
+  assert(desktop.columns === 2, 'Desktop login must have two columns');
+  assert(desktop.stylesheets.length > 0 && desktop.stylesheets.every(link => link.media !== 'print' && !link.inlineHandler),
+    'Stylesheet loading depends on a CSP-blocked inline handler');
+  checks.push('CSS aplicado en escritorio bajo CSP sin scripts inline');
+  await checkBrandImage();
+  checks.push('Logo UNIANDES real, accesible y sin deformación en escritorio');
   assert(await page.getByRole('button', {name: 'Ingresar al panel'}).isDisabled(), 'Empty form allowed submit');
   await page.screenshot({path: 'docs/login.png', fullPage: true});
   checks.push('Formulario inicial accesible y submit deshabilitado');
@@ -60,6 +105,12 @@ async page => {
   checks.push('Nombre falsificado en localStorage no autoriza /panel');
 
   await page.setViewportSize({width: 390, height: 844});
+  const mobile = await appliedStyles();
+  assert(mobile.header === 'flex' && mobile.form === 'grid' && mobile.layout === 'grid' && mobile.columns === 1,
+    'CSS not applied on mobile: ' + JSON.stringify(mobile));
+  checks.push('CSS aplicado en móvil con una columna');
+  await checkBrandImage();
+  checks.push('Logo UNIANDES real y proporcionado en móvil');
   await page.screenshot({path: 'docs/login-mobile.png', fullPage: true});
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'Mobile horizontal overflow');
   await page.getByLabel('Usuario', {exact: true}).fill('estudiante');
@@ -72,5 +123,6 @@ async page => {
   await page.waitForURL('**/login');
   checks.push('Flujo móvil a 390 px sin desbordamiento horizontal');
   assert(errors.length === 0, 'Browser runtime errors: ' + errors.join('; '));
-  return {passed: checks.length, checks, runtimeErrors: errors};
+  assert(cspErrors.length === 0, 'CSP violations: ' + cspErrors.join('; '));
+  return {passed: checks.length, checks, runtimeErrors: errors, cspErrors};
 }

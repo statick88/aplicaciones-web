@@ -12,8 +12,9 @@ import { sessionInterceptor } from './app/interceptors/session.interceptor';
     <a class="skip-link" href="#main">Ir al contenido</a>
     <header class="site-header">
       <a class="brand" href="/login" aria-label="UNIANDES, inicio">
-        <span class="brand-mark" aria-hidden="true">U</span>
-        <span>UNIANDES<small>APLICACIONES WEB</small></span>
+        <img class="brand-logo" src="/logo-uniandes.png" width="1000" height="353"
+          alt="Universidad UNIANDES — Inspira">
+        <span class="brand-subtitle">APLICACIONES WEB</span>
       </a>
       <span class="course-label">Angular + .NET · Semana 6</span>
     </header>
