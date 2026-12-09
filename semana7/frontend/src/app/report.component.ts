@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Invoice, InvoiceSummary, formatMoney, invoiceNumber } from './invoice';
 import { InvoiceService } from './invoice.service';
-import { saveInvoicePdf } from './pdf.service';
 
 @Component({
   selector: 'app-report',
@@ -185,6 +184,7 @@ export class ReportComponent implements OnInit {
     this.error = '';
     this.changeDetector.markForCheck();
     try {
+      const { saveInvoicePdf } = await import('./pdf.service');
       await saveInvoicePdf(this.invoice);
     } catch {
       this.error = 'No se pudo generar el PDF. Cargue nuevamente la factura e intente otra vez.';

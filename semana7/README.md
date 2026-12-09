@@ -54,6 +54,7 @@ pnpm --dir frontend install --frozen-lockfile
 pnpm --dir frontend test
 pnpm --dir frontend build
 python3 tests/api_test.py --base-url http://127.0.0.1:8088
+python3 tests/build_test.py
 ```
 
 Para desarrollar la interfaz, mantené el stack Docker activo y ejecutá `pnpm --dir frontend start`. Angular escucha en **http://127.0.0.1:4207** y su proxy `/api` apunta al stack de esta semana, en `127.0.0.1:8088`.
@@ -67,6 +68,14 @@ playwright-cli -s=semana7 run-code --filename=tests/browser-flow.js
 ```
 
 La prueba descarga archivos y actualiza las capturas de `docs/`; los fixtures de error y de 70 filas se interceptan únicamente en el navegador, **sin modificar MySQL**. Sus archivos temporales quedan en `.local/`, que no se versiona.
+
+### Build sin advertencias
+
+`tests/build_test.py` ejecuta el build de producción, rechaza cualquier advertencia y comprueba sus estadísticas: el PDF se carga solo al pulsar **Descargar PDF**, fuera del paquete inicial; los límites siguen en **600 kB / 1 MB**, sin listas de excepciones CommonJS.
+
+Se excluyen del bundle `canvg`, `html2canvas` y `dompurify`, conversores opcionales de HTML/SVG que esta aplicación no usa, siguiendo la [guía de jsPDF](https://github.com/parallax/jsPDF/blob/v4.2.1/README.md#optional-dependencies). Texto, AutoTable y el PNG institucional siguen incluidos. Incorporar conversión HTML/SVG en el futuro requiere proporcionar explícitamente esas dependencias y sus pruebas.
+
+Para comprobar la primera descarga y la siguiente con el módulo ya cargado, usá una sesión Chromium nueva y ejecutá `playwright-cli -s=semana7 run-code --filename=tests/lazy-pdf-flow.js`. Guarda ambos PDF en `.local/` y comprueba que no se solicitan conversores opcionales ni aparecen errores CSP.
 
 ### Endpoints
 
