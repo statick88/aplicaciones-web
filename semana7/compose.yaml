@@ -1,0 +1,36 @@
+name: aplicaciones-web-semana7
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: facturacion_ecuador
+      MYSQL_USER: factura_demo
+      MYSQL_PASSWORD: factura_demo_local
+      MYSQL_ROOT_PASSWORD: root_demo_local
+    volumes:
+      - factura_demo_data:/var/lib/mysql
+      - ./database/001-facturacion.sql:/docker-entrypoint-initdb.d/001-facturacion.sql:ro
+      - ./database/002-ejercicio-clase.sql:/docker-entrypoint-initdb.d/002-ejercicio-clase.sql:ro
+    expose: ["3306"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "--protocol=tcp", "-h", "127.0.0.1", "-uroot", "-proot_demo_local"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  backend:
+    build: ./backend
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: facturacion_ecuador
+      DB_USER: factura_demo
+      DB_PASSWORD: factura_demo_local
+    depends_on:
+      db: { condition: service_healthy }
+    expose: ["80"]
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:${WEB_PORT:-8088}:80"]
+    depends_on: [backend]
+volumes:
+  factura_demo_data:

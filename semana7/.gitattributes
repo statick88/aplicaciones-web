@@ -1,0 +1,2 @@
+# Generated PDFs contain binary image streams, even when their header is text.
+docs/*.pdf binary

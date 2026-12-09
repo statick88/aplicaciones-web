@@ -1,0 +1,9 @@
+frontend/node_modules/
+frontend/.angular/
+frontend/dist/
+frontend/out-tsc/
+__pycache__/
+*.pyc
+.playwright/
+.playwright-cli/
+.local/
