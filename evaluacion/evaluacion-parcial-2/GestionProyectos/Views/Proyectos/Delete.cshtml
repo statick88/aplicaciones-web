@@ -1,0 +1,13 @@
+@model GestionProyectos.Models.Proyecto
+@{
+    ViewData["Title"] = "Eliminar proyecto";
+}
+
+<h1>Eliminar proyecto</h1>
+<p>¿Confirma que desea eliminar el proyecto <strong>@Model.Nombre</strong>? Esta acción no se puede deshacer.</p>
+<p>También se eliminarán las asignaciones del proyecto, si las tiene. Los empleados no se eliminarán.</p>
+
+<form asp-action="Delete" asp-route-id="@Model.ProyectoId" method="post" asp-antiforgery="true">
+    <button type="submit" class="btn btn-danger">Confirmar eliminación</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>

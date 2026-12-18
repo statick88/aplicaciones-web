@@ -1,0 +1,12 @@
+@model GestionProyectos.ViewModels.ProyectosInput
+@{
+    ViewData["Title"] = "Editar proyecto";
+    var proyectoId = ViewData["ProyectoId"]?.ToString();
+}
+
+<h1>Editar proyecto</h1>
+<form asp-action="Edit" asp-route-id="@proyectoId" method="post" asp-antiforgery="true">
+    <partial name="_Formulario" model="Model" />
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>

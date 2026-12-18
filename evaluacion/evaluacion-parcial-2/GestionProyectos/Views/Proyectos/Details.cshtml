@@ -1,0 +1,34 @@
+@model GestionProyectos.Models.Proyecto
+@{
+    ViewData["Title"] = "Detalles del proyecto";
+}
+
+<h1>Detalles del proyecto</h1>
+<dl class="row">
+    <dt class="col-sm-3">Nombre</dt>
+    <dd class="col-sm-9">@Model.Nombre</dd>
+    <dt class="col-sm-3">Descripción</dt>
+    <dd class="col-sm-9">@(Model.Descripcion ?? "Sin descripción")</dd>
+    <dt class="col-sm-3">Fecha de inicio</dt>
+    <dd class="col-sm-9">@Model.FechaInicio.ToString("dd/MM/yyyy")</dd>
+    <dt class="col-sm-3">Fecha de fin</dt>
+    <dd class="col-sm-9">@Model.FechaFin.ToString("dd/MM/yyyy")</dd>
+</dl>
+
+<h2>Empleados asignados</h2>
+@if (Model.Asignaciones.Count == 0)
+{
+    <p>Este proyecto no tiene empleados asignados.</p>
+}
+else
+{
+    <ul>
+        @foreach (var asignacion in Model.Asignaciones.OrderBy(a => a.Empleado.Nombre).ThenBy(a => a.Empleado.Apellido))
+        {
+            <li>@asignacion.Empleado.Nombre @asignacion.Empleado.Apellido</li>
+        }
+    </ul>
+}
+
+<a asp-action="Edit" asp-route-id="@Model.ProyectoId" class="btn btn-primary">Editar</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Volver a proyectos</a>
