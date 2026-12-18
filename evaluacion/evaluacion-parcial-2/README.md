@@ -122,7 +122,8 @@ SQLite no aplica límites de `NVARCHAR`; los límites se validan en los formular
 
 ## Funcionalidades
 
-- Inicio con contadores y accesos directos a proyectos, empleados y asignaciones.
+- Inicio con contadores y accesos directos a los módulos, al alta de proyectos y al registro de asignaciones.
+- Barra de navegación adaptable con sección activa, acceso por teclado y pie de página institucional con enlaces a los módulos.
 - Proyectos y empleados: alta, listado, búsqueda, detalle con relaciones, edición y eliminación confirmada.
 - Asignaciones: selección por nombre, listado, registro sin duplicados y eliminación confirmada.
 
@@ -145,7 +146,7 @@ Ejecutar `dotnet test` desde esta carpeta. Las pruebas HTTP de MVC usan una base
 | 11. Persistencia tras reiniciar Docker | Correcto: alta temporal por HTTP, `docker compose restart web` y recuperación del mismo registro. Los totales quedaron 6/10/12 sin duplicar la semilla. Después se eliminó el registro de prueba por la interfaz y se comprobó el retorno a 5/10/12. |
 | 12. Interfaz web | Correcto en Chrome: portada con marca y contadores, navegación y formulario de asignaciones con nombres en ambos selectores. Las capturas corresponden al contenedor final. |
 
-La suite automatizada final ejecutó **9 pruebas aprobadas, 0 fallidas y 0 omitidas**, incluidas tres pruebas de antifalsificación (POST sin token devuelve HTTP 400 sin alta) y una comprobación de que Bootstrap y el CSS local de Tailwind se sirven juntos. Una primera ejecución falló por una expectativa textual incorrecta en la prueba de correo duplicado; se corrigió la expectativa y se ejecutó la suite completa nuevamente.
+La suite automatizada final ejecutó **10 pruebas aprobadas, 0 fallidas y 0 omitidas**, incluidas tres pruebas de antifalsificación (POST sin token devuelve HTTP 400 sin alta), una comprobación de que Bootstrap y el CSS local de Tailwind se sirven juntos, y una comprobación de sección activa y enlaces del pie de página. Una primera ejecución falló por una expectativa textual incorrecta en la prueba de correo duplicado; se corrigió la expectativa y se ejecutó la suite completa nuevamente.
 
 ### Entorno verificado
 
@@ -160,7 +161,8 @@ La suite automatizada final ejecutó **9 pruebas aprobadas, 0 fallidas y 0 omiti
 
 | Evidencia | Qué muestra |
 |---|---|
-| [Inicio de la aplicación](docs/capturas/inicio.png) | Portada ejecutada en Docker, marca UNIANDES Ecuador y los tres contadores. |
+| [Inicio de la aplicación](docs/capturas/inicio.png) | Portada ejecutada en Docker, navegación institucional, acciones frecuentes y los tres contadores. |
+| [Inicio en vista móvil](docs/capturas/inicio-movil.png) | Portada a 390 px, con navegación visible, tarjetas apiladas y pie con enlaces. |
 | [Formulario de asignación](docs/capturas/asignaciones.png) | Listas de proyectos y empleados por nombre. |
 | [Consultas reales a SQLite](docs/capturas/sqlite.png) | Conteos por tabla, migración aplicada, clave primaria compuesta, claves foráneas e integridad. |
 
@@ -168,6 +170,6 @@ La suite automatizada final ejecutó **9 pruebas aprobadas, 0 fallidas y 0 omiti
 
 - Ruta local: `/Users/statick/dev/tareas/evaluacion/aplicaciones-web/evaluacion/evaluacion-parcial-2`.
 - Aplicación: <http://localhost:8082> con Docker Compose.
-- Rama: `evaluacion-parcial-2`. Último commit funcional verificado: `3c52955ae47eddd5df65b01501440757cd6975cd`. El commit posterior de documentación se identifica con `git log -1 --format=%H`.
+- Rama: `evaluacion-parcial-2`. Último commit funcional verificado: `1969e0f2384975636e50b3154a363598dec61802`. El commit posterior de documentación se identifica con `git log -1 --format=%H`.
 - [Carpeta de la evaluación en GitHub](https://github.com/statick88/aplicaciones-web/tree/evaluacion-parcial-2/evaluacion/evaluacion-parcial-2). El enlace quedará disponible cuando se autorice y se publique la rama.
 - No quedan módulos funcionales pendientes. Se usa SQLite en lugar de SQL Server por compatibilidad documentada. El entorno no permitió crear un archivo de ejemplo de variables; la configuración equivalente se detalla arriba y no requiere credenciales.
