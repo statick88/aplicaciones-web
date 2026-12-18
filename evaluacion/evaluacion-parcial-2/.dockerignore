@@ -1,0 +1,6 @@
+*
+!GestionProyectos/
+!GestionProyectos/**
+**/bin/
+**/obj/
+**/*.db*
