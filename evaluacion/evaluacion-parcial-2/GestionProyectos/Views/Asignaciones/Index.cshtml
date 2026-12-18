@@ -1,0 +1,28 @@
+@model IReadOnlyList<Asignacion>
+@{ ViewData["Title"] = "Asignaciones"; }
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+    <h1 class="mb-0">Asignaciones</h1>
+    <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg" aria-hidden="true"></i> Nueva asignación</a>
+</div>
+@if (Model.Count == 0)
+{
+    <p>No hay asignaciones registradas.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead><tr><th scope="col">Proyecto</th><th scope="col">Empleado</th><th scope="col">Acciones</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Proyecto.Nombre</td>
+                    <td>@item.Empleado.Nombre @item.Empleado.Apellido</td>
+                    <td><a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-proyectoId="@item.ProyectoId" asp-route-empleadoId="@item.EmpleadoId">Eliminar</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

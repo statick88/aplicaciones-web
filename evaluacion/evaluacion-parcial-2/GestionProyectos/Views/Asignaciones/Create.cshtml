@@ -1,0 +1,20 @@
+@model AsignacionInput
+@{ ViewData["Title"] = "Nueva asignación"; }
+<h1>Nueva asignación</h1>
+<p class="text-body-secondary">Selecciona quién participará y en qué proyecto.</p>
+<form asp-action="Create" method="post" class="col-md-8 col-lg-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    <div class="mb-3">
+        <label asp-for="ProyectoId" class="form-label"></label>
+        <select asp-for="ProyectoId" asp-items="Model.Proyectos" class="form-select" required><option value="">Selecciona un proyecto</option></select>
+        <span asp-validation-for="ProyectoId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="EmpleadoId" class="form-label"></label>
+        <select asp-for="EmpleadoId" asp-items="Model.Empleados" class="form-select" required><option value="">Selecciona un empleado</option></select>
+        <span asp-validation-for="EmpleadoId" class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary" type="submit">Registrar asignación</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

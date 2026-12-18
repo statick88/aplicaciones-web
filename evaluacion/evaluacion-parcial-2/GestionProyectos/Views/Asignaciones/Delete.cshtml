@@ -1,0 +1,9 @@
+@model Asignacion
+@{ ViewData["Title"] = "Eliminar asignación"; }
+<h1>Eliminar asignación</h1>
+<p>¿Confirmas retirar a <strong>@Model.Empleado.Nombre @Model.Empleado.Apellido</strong> de <strong>@Model.Proyecto.Nombre</strong>?</p>
+<p class="text-body-secondary">No se eliminará el proyecto ni el empleado.</p>
+<form asp-action="Delete" asp-route-proyectoId="@Model.ProyectoId" asp-route-empleadoId="@Model.EmpleadoId" method="post">
+    <button class="btn btn-danger" type="submit">Confirmar eliminación</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+</form>
