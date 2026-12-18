@@ -94,6 +94,18 @@ public sealed class FlujosMvc : IDisposable
         Assert.Contains($"id=\"total-{modulo.ToLowerInvariant()}\">{total}", await Pagina("/"));
     }
 
+    [Fact]
+    public async Task SirveTailwindLocalJuntoConBootstrap()
+    {
+        var inicio = await Pagina("/");
+        Assert.Contains("bootstrap@5.3.8", inicio);
+        Assert.Contains("tw:grid", inicio);
+        using var css = await web.GetAsync("/css/tailwind.min.css");
+        Assert.Equal(HttpStatusCode.OK, css.StatusCode);
+        Assert.Equal("text/css", css.Content.Headers.ContentType?.MediaType);
+        Assert.Contains(@".tw\:grid", await css.Content.ReadAsStringAsync());
+    }
+
     private static Dictionary<string, string> Proyecto(string nombre) => new()
     {
         ["Nombre"] = nombre, ["Descripcion"] = "Descripción ficticia", ["FechaInicio"] = "2027-03-01", ["FechaFin"] = "2027-03-01"

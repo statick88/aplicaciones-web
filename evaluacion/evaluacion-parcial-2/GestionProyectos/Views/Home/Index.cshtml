@@ -1,13 +1,13 @@
 @model Resumen
 @{ ViewData["Title"] = "Inicio"; }
-<p class="text-primary fw-semibold mb-2">APLICACIONES WEB · PARCIAL 2</p>
+<p class="tw:text-campus tw:tracking-wide fw-semibold mb-2">APLICACIONES WEB · PARCIAL 2</p>
 <h1 class="display-5 fw-bold">Gestión de proyectos</h1>
 <p class="lead text-body-secondary mb-4">Consulta los proyectos, las personas y sus asignaciones desde un solo lugar.</p>
-<div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
+<div class="tw:grid tw:grid-cols-1 tw:gap-4 tw:md:grid-cols-3 mb-4">
     @foreach (var modulo in new[] { ("Proyectos", Model.Proyectos, "bi-folder2-open"), ("Empleados", Model.Empleados, "bi-people"), ("Asignaciones", Model.Asignaciones, "bi-link-45deg") })
     {
-        <div class="col">
-            <section class="card h-100">
+        <div class="tw:min-w-0">
+            <section class="card h-100 tw:shadow-sm">
                 <div class="card-body p-4">
                     <h2 class="h5"><i class="bi @modulo.Item3 text-primary" aria-hidden="true"></i> @modulo.Item1</h2>
                     <p class="display-6 fw-semibold" id="total-@modulo.Item1.ToLowerInvariant()">@modulo.Item2</p>
