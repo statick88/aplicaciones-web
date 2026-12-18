@@ -1,0 +1,12 @@
+@model GestionProyectos.ViewModels.EmpleadosInput
+@{
+    ViewData["Title"] = "Editar empleado";
+    var empleadoId = ViewData["EmpleadoId"];
+}
+
+<h1>Editar empleado</h1>
+<form asp-action="Edit" asp-route-id="@empleadoId" method="post" asp-antiforgery="true">
+    <partial name="_Formulario" model="Model" />
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <a asp-action="Index">Cancelar</a>
+</form>

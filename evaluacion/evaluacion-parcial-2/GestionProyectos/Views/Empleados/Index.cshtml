@@ -1,0 +1,50 @@
+@model IReadOnlyList<GestionProyectos.Models.Empleado>
+@{
+    ViewData["Title"] = "Empleados";
+    var busqueda = ViewData["Busqueda"] as string;
+}
+
+<h1>Empleados</h1>
+<p><a asp-action="Create" class="btn btn-primary">Registrar empleado</a></p>
+
+<form asp-action="Index" method="get" asp-antiforgery="false" class="mb-3">
+    <label for="q" class="form-label">Buscar por nombre o apellido</label>
+    <input id="q" name="q" type="search" value="@busqueda" class="form-control" />
+    <button type="submit" class="btn btn-secondary">Buscar</button>
+    <a asp-action="Index" class="btn btn-link">Limpiar búsqueda</a>
+</form>
+
+@if (Model.Count == 0)
+{
+    <p>No se encontraron empleados.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Nombre</th>
+                <th scope="col">Apellido</th>
+                <th scope="col">Correo electrónico</th>
+                <th scope="col">Posición</th>
+                <th scope="col">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var empleado in Model)
+            {
+                <tr>
+                    <td>@empleado.Nombre</td>
+                    <td>@empleado.Apellido</td>
+                    <td>@empleado.Email</td>
+                    <td>@empleado.Posicion</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@empleado.EmpleadoId">Detalles</a>
+                        <a asp-action="Edit" asp-route-id="@empleado.EmpleadoId">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@empleado.EmpleadoId">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

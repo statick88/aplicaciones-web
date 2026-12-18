@@ -1,0 +1,36 @@
+@model GestionProyectos.Models.Empleado
+@{
+    ViewData["Title"] = "Detalles del empleado";
+}
+
+<h1>Detalles del empleado</h1>
+<dl>
+    <dt>Nombre</dt>
+    <dd>@Model.Nombre</dd>
+    <dt>Apellido</dt>
+    <dd>@Model.Apellido</dd>
+    <dt>Correo electrónico</dt>
+    <dd>@Model.Email</dd>
+    <dt>Posición</dt>
+    <dd>@Model.Posicion</dd>
+</dl>
+
+<h2>Proyectos asignados</h2>
+@if (Model.Asignaciones.Count == 0)
+{
+    <p>Este empleado no tiene proyectos asignados.</p>
+}
+else
+{
+    <ul>
+        @foreach (var asignacion in Model.Asignaciones.OrderBy(a => a.Proyecto.Nombre))
+        {
+            <li><a asp-controller="Proyectos" asp-action="Details" asp-route-id="@asignacion.ProyectoId">@asignacion.Proyecto.Nombre</a></li>
+        }
+    </ul>
+}
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.EmpleadoId" class="btn btn-primary">Editar empleado</a>
+    <a asp-action="Index">Volver a empleados</a>
+</p>

@@ -1,0 +1,11 @@
+@model GestionProyectos.ViewModels.EmpleadosInput
+@{
+    ViewData["Title"] = "Registrar empleado";
+}
+
+<h1>Registrar empleado</h1>
+<form asp-action="Create" method="post" asp-antiforgery="true">
+    <partial name="_Formulario" model="Model" />
+    <button type="submit" class="btn btn-primary">Registrar empleado</button>
+    <a asp-action="Index">Cancelar</a>
+</form>
