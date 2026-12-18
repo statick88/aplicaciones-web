@@ -1,0 +1,42 @@
+:root {
+    --campus-navy: #142334;
+    --campus-gold: #f7cc64;
+    --campus-panel: #fbf8ef;
+}
+
+.site-header { background: var(--campus-navy); }
+.site-brand, .site-brand:hover { color: #fff; }
+.site-brand img { flex: none; }
+.site-nav .nav-link {
+    color: #f0f3f8;
+    min-height: 44px;
+    border-radius: .5rem;
+    padding: .6rem .75rem;
+}
+.site-nav .nav-link:hover { background: #2a3d51; color: #fff; }
+.site-nav .nav-link[aria-current="page"] {
+    background: var(--campus-gold);
+    color: #172334;
+    font-weight: 700;
+}
+.site-header a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+.skip-link:focus {
+    background: #fff;
+    padding: .75rem;
+    position: absolute;
+    z-index: 10;
+}
+.overview { background: var(--campus-panel); }
+.overview .lead { max-width: 44rem; }
+.site-footer { background: #f6f8fb; }
+.footer-link {
+    color: var(--campus-navy);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: .5rem;
+    text-underline-offset: .2em;
+}

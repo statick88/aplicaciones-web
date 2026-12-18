@@ -106,6 +106,20 @@ public sealed class FlujosMvc : IDisposable
         Assert.Contains(@".tw\:grid", await css.Content.ReadAsStringAsync());
     }
 
+    [Fact]
+    public async Task LaNavegacionIdentificaElModuloActivoYOfreceAccesoDesdeElPie()
+    {
+        var pagina = await Pagina("/Empleados");
+        var menu = Regex.Match(pagina, "<nav[^>]*aria-label=\"Navegación principal\"[^>]*>(.*?)</nav>", RegexOptions.Singleline).Groups[1].Value;
+        var pie = Regex.Match(pagina, "<footer[^>]*>(.*?)</footer>", RegexOptions.Singleline).Groups[1].Value;
+        Assert.Contains("aria-current=\"page\"", menu);
+        var enlaceActivo = Regex.Match(menu, "<a(?=[^>]*aria-current=\"page\")[^>]*>(.*?)</a>", RegexOptions.Singleline).Groups[1].Value;
+        Assert.Contains("Empleados", enlaceActivo);
+        Assert.Contains("href=\"/Proyectos\"", pie);
+        Assert.Contains("href=\"/Asignaciones\"", pie);
+        Assert.Contains("Diego Medardo Saavedra García", pie);
+    }
+
     private static Dictionary<string, string> Proyecto(string nombre) => new()
     {
         ["Nombre"] = nombre, ["Descripcion"] = "Descripción ficticia", ["FechaInicio"] = "2027-03-01", ["FechaFin"] = "2027-03-01"
