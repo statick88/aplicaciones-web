@@ -1,18 +1,7 @@
-# =====================================================================
-# .gitignore de la raíz del repositorio
-#
-# Objetivo principal de esta entrega (consigna de Semana 3):
-# "Los artefactos de gentle-ai no se cargan, toma muy en cuenta en el
-#  .gitignore y .dockerignore."
-#
-# "No se cargan" significa dos cosas a la vez:
-#   1. git no los rastrea ni los incluye en un commit;
-#   2. Docker no los recibe en el contexto de construcción (eso se
-#      resuelve en semana3/.dockerignore, porque el contexto de build
-#      es el directorio de la semana y no la raíz).
-# =====================================================================
+# Estas reglas evitan añadir por accidente archivos locales aún no rastreados por Git.
+# Docker filtra cada contexto de construcción con su propio .dockerignore.
 
-# ---- Artefactos de gentle-ai / agentes (nunca al repositorio) ----
+# ---- Metadatos locales de desarrollo ----
 .gentle-ai/
 gentle-ai/
 .git/gentle-ai/
@@ -24,6 +13,40 @@ odd/
 .gentle-dot/
 .playwright-cli/
 .playwright-mcp/
+AGENTS.md
+AGENTS.override.md
+CLAUDE.md
+GEMINI.md
+.agents/
+agents/
+.codex/
+.claude/
+.pi/
+.codegraph/
+ODD/
+.ODD/
+rdd/
+.rdd/
+RDD/
+.RDD/
+sdd/
+.sdd/
+SDD/
+.SDD/
+.cursor/
+.cursorrules
+.cursorignore
+.windsurf/
+.windsurfrules
+.continue/
+.aider*
+.opencode/
+opencode.json
+opencode.jsonc
+.mcp.json
+**/.github/instructions/
+**/.github/copilot-instructions.md
+verification-env/
 
 # ---- Salidas de compilación de cualquier lenguaje ----
 bin/

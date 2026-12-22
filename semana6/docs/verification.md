@@ -13,7 +13,7 @@ Pruebas observadas contra la implementación de esta entrega.
 | Vista adaptable | Login y panel sin desbordamiento horizontal a 390 px |
 | Demo | [WebM](demo.webm), 11,60 segundos con el logo original; capturas actualizadas [login](login.png), [panel](panel.png), [móvil](login-mobile.png); [antes de corregir CSS](css-before.png) |
 | Verificación independiente | Base S1–S8 aprobada. La primera revisión CSS confirmó HTML/CSP, pero falló la preparación aislada por una ruta incorrecta de node_modules; no se ejecutaron build/navegador independientes. Las correcciones CSS/logo no tienen verificación independiente completa. Comprobación del autor: Angular 12/12 y navegador 12/12 |
-| Revisión nativa RDD | No se inicia: desactivada por configuración del clon |
+| Revisión adicional | No se realizó: estaba desactivada en la configuración del clon |
 
 ## Flujo público del navegador
 
