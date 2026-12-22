@@ -18,6 +18,21 @@ En **Categorías**, escriba un nombre y pulse **Guardar**. En **Productos**, eli
 
 La interfaz usa jQuery completo 4.0.0 y el logo original de Semana 2, servidos desde `public/assets/`, sin CDN. Consulte [fuentes, licencia y sumas SHA-256](public/assets/THIRD-PARTY.md).
 
+## Cambiar los estilos (opcional)
+
+Docker y el navegador usan `public/assets/estilos.css` ya compilado. No necesitan Node, npm ni el compilador. Para cambiar la presentación, edite `styles/tailwind.css` o las clases `tw:` de `public/index.html`; no edite el CSS minificado a mano.
+
+Use la CLI oficial **Tailwind CSS 4.3.5**, guardada fuera del repositorio. Para [Linux x64](https://github.com/tailwindlabs/tailwindcss/releases/download/v4.3.5/tailwindcss-linux-x64), compruebe antes de ejecutarla que `sha256sum` devuelve `e47695cee3f0d90623a91f3939b08bdee610eb5ad99340adff9d4145b284d6cc`. Para otra plataforma, elija su binario y verifique su propio resumen en la [misma versión oficial](https://github.com/tailwindlabs/tailwindcss/releases/tag/v4.3.5).
+
+Desde `semana8/`, con `COMPILER` apuntando al ejecutable verificado:
+
+```sh
+"$COMPILER" -i styles/tailwind.css -o public/assets/estilos.css --minify
+python3 tests/styles_test.py --compiler "$COMPILER"
+```
+
+La CLI incluye los estilos de Tailwind. Solo analiza `public/index.html` y `public/assets/app.js`, sin Preflight. La prueba recompila en un directorio temporal y compara el resultado byte a byte con el archivo servido.
+
 ## Contrato para el formulario
 
 Todas las rutas comienzan con `/api/` y responden JSON UTF-8. Envíe los POST como `application/x-www-form-urlencoded` (compatible con `$form.serialize()`). Las actualizaciones reciben el formulario completo, no solo los campos modificados.

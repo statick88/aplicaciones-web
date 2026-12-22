@@ -6,17 +6,17 @@
   <link rel="icon" href="assets/logo-uniandes.png"><link rel="stylesheet" href="assets/estilos.css">
   <script defer src="assets/jquery-4.0.0.min.js"></script><script defer src="assets/app.js"></script>
 </head>
-<body>
+<body class="tw:bg-soft tw:text-ink tw:font-sans">
 <a class="skip" href="#contenido">Ir al contenido</a>
-<header><div><img src="assets/logo-uniandes.png" alt="UNIANDES — Universidad Regional Autónoma de los Andes"><small>Aplicaciones Web<br>Semana 8 · CRUD relacionado</small></div></header>
-<main id="contenido" tabindex="-1">
+<header><div class="shell tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-4 tw:px-6 tw:py-5"><img src="assets/logo-uniandes.png" alt="UNIANDES — Universidad Regional Autónoma de los Andes"><small>Aplicaciones Web<br>Semana 8 · CRUD relacionado</small></div></header>
+<main id="contenido" tabindex="-1" class="shell tw:px-4 tw:py-6 tw:md:px-6 tw:md:py-8">
   <span class="eyebrow">Productos y categorías</span><h1>Catálogo de productos</h1>
   <p>Administre productos y sus categorías sin recargar la página.</p>
-  <nav aria-label="Módulos"><button id="tab-producto" aria-pressed="true">Productos</button><button id="tab-categoria" aria-pressed="false">Categorías</button></nav>
-  <div class="workspace">
+  <nav aria-label="Módulos" class="tw:my-6 tw:flex tw:gap-2 tw:font-semibold"><button id="tab-producto" aria-pressed="true">Productos</button><button id="tab-categoria" aria-pressed="false">Categorías</button></nav>
+  <div class="workspace tw:grid tw:items-start tw:gap-6">
     <section class="panel registro" aria-labelledby="titulo-form">
       <span class="eyebrow">Registro</span><h2 id="titulo-form">Nuevo producto</h2>
-      <form id="producto" novalidate>
+      <form id="producto" class="tw:mt-5 tw:grid tw:gap-4" novalidate>
         <input type="hidden" name="id">
         <label>Código<input id="codigo" name="codigo" placeholder="TEC-001" required></label>
         <label>Nombre<input id="producto-nombre" name="nombre" placeholder="Teclado" required></label>
@@ -25,7 +25,7 @@
         <label class="check"><input id="activo" type="checkbox" name="activo" checked>Activo</label>
         <button class="primary" type="submit">Guardar</button><button class="cancelar" type="button" hidden>Cancelar edición</button>
       </form>
-      <form id="categoria" novalidate hidden>
+      <form id="categoria" class="tw:mt-5 tw:grid tw:gap-4" novalidate hidden>
         <input type="hidden" name="id"><label>Nombre de la categoría<input id="categoria-nombre" name="nombre" required></label>
         <button class="primary" type="submit">Guardar</button><button class="cancelar" type="button" hidden>Cancelar edición</button>
       </form>
@@ -33,14 +33,15 @@
     </section>
     <section class="panel" aria-labelledby="directorio">
       <span class="eyebrow">Catálogo relacionado</span><h2 id="directorio">Productos</h2>
-      <label id="filtro-label">Filtrar por categoría<select id="filtro"><option value="">Todas las categorías</option></select></label>
+      <label id="filtro-label" class="tw:mt-4 tw:max-w-sm">Filtrar por categoría<select id="filtro"><option value="">Todas las categorías</option></select></label>
       <p id="carga" role="status"></p><button id="reintentar" hidden>Reintentar carga</button>
-      <div class="scroll" tabindex="0" role="region" aria-labelledby="directorio">
-        <table><caption>Directorio · Deslice para ver todas las columnas en móvil.</caption><thead><tr id="columnas"></tr></thead><tbody id="productos"></tbody><tbody id="categorias" hidden></tbody></table>
+      <p id="table-hint" class="table-hint tw:mb-0 tw:text-sm">Deslice la tabla para ver todas las columnas y las acciones.</p>
+      <div class="scroll tw:mt-4 tw:overflow-x-auto tw:focus-visible:outline-offset-4" tabindex="0" role="region" aria-labelledby="directorio" aria-describedby="table-hint">
+        <table><caption class="tw:sr-only">Directorio</caption><thead><tr id="columnas"></tr></thead><tbody id="productos"></tbody><tbody id="categorias" hidden></tbody></table>
       </div>
       <p><small>Las categorías usadas no se eliminan mientras tengan productos.</small></p>
     </section>
   </div>
-  <footer>Práctica académica · jQuery, PHP/PDO y MySQL</footer>
+  <footer class="tw:mt-8 tw:text-sm">Práctica académica · jQuery, PHP/PDO y MySQL</footer>
 </main>
 </body></html>
