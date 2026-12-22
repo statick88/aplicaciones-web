@@ -4,11 +4,19 @@ Cada producto pertenece a una categoría. La API permite modificar ambas tablas 
 
 ## Inicio local
 
-Desde `semana8/`, ejecute `docker compose -p semana8-dev up -d --build --wait --wait-timeout 120`. Abra <http://127.0.0.1:8089/api/productos.php>: en un volumen nuevo verá **Teclado**, a **25.00**, en **Periféricos**. **Monitores** queda disponible para asignar otros productos.
+Desde `semana8/`, ejecute `docker compose -p semana8-dev up -d --build --wait --wait-timeout 120`. Abra el catálogo en <http://127.0.0.1:8089/>: en un volumen nuevo verá **Teclado**, a **25.00**, en **Periféricos**. **Monitores** queda disponible para asignar otros productos.
 
 - Para usar otro puerto, anteponga `WEB_PORT=8090` al comando y cambie el puerto en las URLs. MySQL no publica puertos al host.
 - Apache ejecuta PHP 8.5 con `pdo_mysql`; el host no necesita esa extensión. Las credenciales de `compose.yaml` son ejemplos de desarrollo local, no para despliegue público. No hay autenticación.
 - `docker compose -p semana8-dev stop` detiene los servicios sin borrar datos. MySQL 8.4 inicializa `semana8-dev_datos` **solo si está vacío**: los reinicios no restauran ni duplican el ejemplo.
+
+## Usar el catálogo
+
+En **Categorías**, escriba un nombre y pulse **Guardar**. En **Productos**, elija esa categoría y complete código, nombre y precio. La casilla **Activo** indica si el producto está habilitado. El filtro del directorio limita la lista, no la categoría del formulario.
+
+**Editar** carga el registro actual en el formulario; **Cancelar edición** vuelve al modo de alta. **Eliminar** pide confirmación. Renombrar una categoría actualiza las etiquetas de sus productos. En móvil, deslice la tabla para llegar a las acciones sin desplazar toda la página.
+
+La interfaz usa jQuery completo 4.0.0 y el logo original de Semana 2, servidos desde `public/assets/`, sin CDN. Consulte [fuentes, licencia y sumas SHA-256](public/assets/THIRD-PARTY.md).
 
 ## Contrato para el formulario
 
@@ -61,3 +69,13 @@ Para eliminar una categoría en uso, reasigne o elimine primero sus productos. L
 ## Verificación
 
 Con la pila de desarrollo en marcha y sin otro cliente escribiendo, ejecute `python3 tests/api_test.py --base-url http://127.0.0.1:8089`. La prueba usa HTTP, requiere el ejemplo inicial y elimina únicamente los registros que crea. No conecta con otras bases ni reinicia el volumen.
+
+Para el flujo de navegador use Playwright CLI existente y una configuración de Chromium aislado (`$CONFIG` debe apuntar a ese JSON). Desde `semana8/`, sin ejecutar la prueba HTTP en paralelo:
+
+```sh
+playwright-cli -s=semana8-ui open http://127.0.0.1:8089 --config="$CONFIG"
+playwright-cli -s=semana8-ui --raw run-code --filename=tests/browser-flow.js
+playwright-cli -s=semana8-ui close
+```
+
+El flujo compara ambas listas públicas antes y después y limpia sus registros de prueba en orden producto → categoría. Resultado observado: **424 comprobaciones HTTP** y **47 comprobaciones explícitas del flujo de navegador**, sin cambios en las listas iniciales. Capturas del ejemplo después de la limpieza: [escritorio, 1440 px](docs/capturas/desktop.png) · [móvil, 390 px](docs/capturas/mobile.png).

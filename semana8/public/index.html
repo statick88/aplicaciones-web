@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Catálogo de productos · UNIANDES</title>
+  <link rel="icon" href="assets/logo-uniandes.png"><link rel="stylesheet" href="assets/estilos.css">
+  <script defer src="assets/jquery-4.0.0.min.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header><div><img src="assets/logo-uniandes.png" alt="UNIANDES — Universidad Regional Autónoma de los Andes"><small>Aplicaciones Web<br>Semana 8 · CRUD relacionado</small></div></header>
+<main id="contenido" tabindex="-1">
+  <span class="eyebrow">Productos y categorías</span><h1>Catálogo de productos</h1>
+  <p>Administre productos y sus categorías sin recargar la página.</p>
+  <nav aria-label="Módulos"><button id="tab-producto" aria-pressed="true">Productos</button><button id="tab-categoria" aria-pressed="false">Categorías</button></nav>
+  <div class="workspace">
+    <section class="panel registro" aria-labelledby="titulo-form">
+      <span class="eyebrow">Registro</span><h2 id="titulo-form">Nuevo producto</h2>
+      <form id="producto" novalidate>
+        <input type="hidden" name="id">
+        <label>Código<input id="codigo" name="codigo" placeholder="TEC-001" required></label>
+        <label>Nombre<input id="producto-nombre" name="nombre" placeholder="Teclado" required></label>
+        <label>Precio<input id="precio" name="precio" inputmode="decimal" placeholder="25.00" required></label>
+        <label>Categoría<select id="categoria_id" name="categoria_id" required><option value="">Seleccione una categoría</option></select></label>
+        <label class="check"><input id="activo" type="checkbox" name="activo" checked>Activo</label>
+        <button class="primary" type="submit">Guardar</button><button class="cancelar" type="button" hidden>Cancelar edición</button>
+      </form>
+      <form id="categoria" novalidate hidden>
+        <input type="hidden" name="id"><label>Nombre de la categoría<input id="categoria-nombre" name="nombre" required></label>
+        <button class="primary" type="submit">Guardar</button><button class="cancelar" type="button" hidden>Cancelar edición</button>
+      </form>
+      <p id="mensaje" role="status"></p>
+    </section>
+    <section class="panel" aria-labelledby="directorio">
+      <span class="eyebrow">Catálogo relacionado</span><h2 id="directorio">Productos</h2>
+      <label id="filtro-label">Filtrar por categoría<select id="filtro"><option value="">Todas las categorías</option></select></label>
+      <p id="carga" role="status"></p><button id="reintentar" hidden>Reintentar carga</button>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="directorio">
+        <table><caption>Directorio · Deslice para ver todas las columnas en móvil.</caption><thead><tr id="columnas"></tr></thead><tbody id="productos"></tbody><tbody id="categorias" hidden></tbody></table>
+      </div>
+      <p><small>Las categorías usadas no se eliminan mientras tengan productos.</small></p>
+    </section>
+  </div>
+  <footer>Práctica académica · jQuery, PHP/PDO y MySQL</footer>
+</main>
+</body></html>
